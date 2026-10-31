@@ -67,7 +67,7 @@ function createGaleryItems(title, prefix, n) {
 
   let html = "";
   galeryData.forEach((d) => {
-    html += `<div class="col d-flex align-items-center"><img class="img-fluid mx-auto" src="${d.href}" alt="${d.alt}" /></div>`;
+    html += `<div class="col d-flex align-items-center"><img class="img-fluid mx-auto" src="${d.href}" alt="${d.alt}" loading="lazy" /></div>`;
   });
 
   const navbarItemsElement = document.getElementById("pageGalery");
