@@ -56,7 +56,7 @@ function createMenuItems(title) {
 function createGaleryItems(title, prefix, n) {
   let galeryData = [];
 
-  for (i = 1; i <= n; i++) {
+  for (let i = 1; i <= n; i++) {
     const imageData = {
       href: `images/${title}/${prefix} (${i}).jpg`,
       alt: `${prefix} #${i}`,
