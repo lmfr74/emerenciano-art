@@ -1,0 +1,12 @@
+---
+import Layout from "../components/Layout.astro";
+import LegacyDocumentContent from "../components/LegacyDocumentContent.astro";
+import biographyDocument from "../biografia.html?raw";
+---
+
+<Layout title="Biografia | Emerenciano" currentPage="Biografia">
+  <section class="container my-5 text-light" aria-labelledby="biography-title">
+    <h1 id="biography-title" class="visually-hidden">Biografia de Emerenciano</h1>
+    <LegacyDocumentContent document={biographyDocument} />
+  </section>
+</Layout>

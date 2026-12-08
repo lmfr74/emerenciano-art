@@ -1,0 +1,31 @@
+---
+interface Props {
+  title: string;
+  folder: string;
+  prefix: string;
+  count: number;
+}
+
+const { title, folder, prefix, count } = Astro.props;
+const artworks = Array.from({ length: count }, (_, index) => {
+  const number = index + 1;
+  return {
+    alt: `${title} de Emerenciano — obra ${number}`,
+    src: `/images/${folder}/${prefix} (${number}).jpg`,
+  };
+});
+---
+
+<section class="container my-5" aria-labelledby="gallery-title">
+  <h1 id="gallery-title" class="visually-hidden">{title}</h1>
+  <div class="row g-2 row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4">
+    {artworks.map((artwork, index) => (
+      <figure class="col d-flex align-items-center m-0">
+        <a href={artwork.src}>
+          <img class="img-fluid mx-auto" src={artwork.src} alt={artwork.alt} loading="lazy" />
+        </a>
+        <figcaption class="visually-hidden">{title} — obra {index + 1}</figcaption>
+      </figure>
+    ))}
+  </div>
+</section>

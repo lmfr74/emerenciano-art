@@ -1,0 +1,16 @@
+---
+interface Props {
+  document: string;
+}
+
+const { document } = Astro.props;
+const contentMatch = document.match(/<div class="container my-5 text-light">([\s\S]*)<\/div>\s*<script src=/);
+
+if (!contentMatch) {
+  throw new Error("Could not extract the legacy page content.");
+}
+
+const content = contentMatch[1].replaceAll('src="images/', 'src="/images/');
+---
+
+<Fragment set:html={content} />

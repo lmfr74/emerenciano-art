@@ -1,0 +1,12 @@
+---
+import Layout from "../components/Layout.astro";
+import LegacyDocumentContent from "../components/LegacyDocumentContent.astro";
+import linksDocument from "../links.html?raw";
+---
+
+<Layout title="Links | Emerenciano" currentPage="Links">
+  <section class="container my-5 text-light" aria-labelledby="links-title">
+    <h1 id="links-title">Links</h1>
+    <LegacyDocumentContent document={linksDocument} />
+  </section>
+</Layout>
